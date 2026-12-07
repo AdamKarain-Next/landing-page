@@ -1,0 +1,36 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:root {
+  --color-brand: #1d4c50; /*contrast 9.5:1 on white*/
+  --color-text: #333333; /*contrast 12.6:1 on white*/
+  --color-bg: #ffffff;
+  --color-border: #d1d5db;
+  --font-stack: "FS Me Neue", system-ui, sans-serif;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-stack);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.5;
+}
+
+.container {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+.section {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
