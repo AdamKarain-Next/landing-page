@@ -1,11 +1,14 @@
+/* Every element uses border-box sizing */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
+
+/* Design tokens */
 :root {
-  --color-brand: #1d4c50; /*contrast 9.5:1 on white*/
-  --color-text: #333333; /*contrast 12.6:1 on white*/
+  --color-brand: #1d4c50;
+  --color-text: #333333;
   --color-bg: #ffffff;
   --color-border: #d1d5db;
   --font-stack: "FS Me Neue", system-ui, sans-serif;
@@ -14,14 +17,16 @@
   --space-lg: 2rem;
 }
 
+/* Base page styles */
 body {
   margin: 0;
   font-family: var(--font-stack);
   color: var(--color-text);
-  background-color: var(--color-bg);
+  background: var(--color-bg);
   line-height: 1.5;
 }
 
+/* Centered content width with side padding */
 .container {
   width: 100%;
   max-width: 70rem;
@@ -30,7 +35,64 @@ body {
   padding-right: var(--space-md);
 }
 
+/* Vertical spacing for sections */
 .section {
   padding-top: var(--space-lg);
   padding-bottom: var(--space-lg);
+}
+
+/* Header padding so the button doesn't touch the window edge */
+.site-header {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+
+/* Header (phone styles first) */
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.site-nav {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.button {
+  background-color: var(--color-brand);
+  color: #ffffff;
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+}
+
+/* Hero (phone styles first) */
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Remove default margins so gap controls spacing */
+.hero-inner h1,
+.hero-inner p {
+  margin: 0;
+}
+
+/* Wide screens: one query, after all base rules */
+@media (min-width: 768px) {
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .site-nav {
+    margin-left: auto;
+  }
+
+  .hero-inner {
+    align-items: center;
+    text-align: center;
+  }
 }
