@@ -104,6 +104,79 @@ body {
   margin-top: var(--space-sm);
 }
 
+/* FAQ (phone styles first) */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.faq h2 {
+  margin: 0;
+}
+
+.faq details {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+/* Hide the default triangle; the ::after +/− below replaces it */
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+" / "";
+}
+
+.faq details[open] summary::after {
+  content: "−" / "";
+}
+
+.faq details p {
+  margin: var(--space-sm) 0 0;
+}
+
+/* Footer (phone styles first) */
+footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+footer nav[aria-label="Footer"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+footer nav[aria-label="Footer"] a:link,
+footer nav[aria-label="Footer"] a:visited {
+  color: var(--color-text);
+}
+
+footer p {
+  margin: 0;
+}
+
 /* Wide screens: one query, after all base rules */
 @media (min-width: 768px) {
   .header-inner {
@@ -122,5 +195,18 @@ body {
 
   .cards {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .faq {
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+
+  footer.container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
   }
 }
