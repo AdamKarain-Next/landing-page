@@ -11,7 +11,9 @@
   --color-text: #333333;
   --color-bg: #ffffff;
   --color-border: #d1d5db;
+  --color-on-brand: #ffffff;
   --font-stack: "FS Me Neue", system-ui, sans-serif;
+  --radius: 0.5rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
   --space-lg: 2rem;
@@ -62,7 +64,7 @@ body {
 
 .button {
   background-color: var(--color-brand);
-  color: #ffffff;
+  color: var(--color-on-brand);
   padding: var(--space-sm) var(--space-md);
   text-decoration: none;
 }
@@ -80,6 +82,28 @@ body {
   margin: 0;
 }
 
+/* Benefit cards (phone first: one column) */
+.cards {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.card {
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* Remove browser default margins inside cards; keep a small gap under the title */
+.card h3,
+.card p {
+  margin: 0;
+}
+
+.card h3 + p {
+  margin-top: var(--space-sm);
+}
+
 /* Wide screens: one query, after all base rules */
 @media (min-width: 768px) {
   .header-inner {
@@ -94,5 +118,9 @@ body {
   .hero-inner {
     align-items: center;
     text-align: center;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
