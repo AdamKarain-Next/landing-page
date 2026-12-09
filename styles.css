@@ -1,0 +1,212 @@
+/* Every element uses border-box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Design tokens */
+:root {
+  --color-brand: #1d4c50;
+  --color-text: #333333;
+  --color-bg: #ffffff;
+  --color-border: #d1d5db;
+  --color-on-brand: #ffffff;
+  --font-stack: "FS Me Neue", system-ui, sans-serif;
+  --radius: 0.5rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+}
+
+/* Base page styles */
+body {
+  margin: 0;
+  font-family: var(--font-stack);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+}
+
+/* Centered content width with side padding */
+.container {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+/* Vertical spacing for sections */
+.section {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+/* Header padding so the button doesn't touch the window edge */
+.site-header {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+
+/* Header (phone styles first) */
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.site-nav {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.button {
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+}
+
+/* Hero (phone styles first) */
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Remove default margins so gap controls spacing */
+.hero-inner h1,
+.hero-inner p {
+  margin: 0;
+}
+
+/* Benefit cards (phone first: one column) */
+.cards {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.card {
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* Remove browser default margins inside cards; keep a small gap under the title */
+.card h3,
+.card p {
+  margin: 0;
+}
+
+.card h3 + p {
+  margin-top: var(--space-sm);
+}
+
+/* FAQ (phone styles first) */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.faq h2 {
+  margin: 0;
+}
+
+.faq details {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+/* Hide the default triangle; the ::after +/− below replaces it */
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+" / "";
+}
+
+.faq details[open] summary::after {
+  content: "−" / "";
+}
+
+.faq details p {
+  margin: var(--space-sm) 0 0;
+}
+
+/* Footer (phone styles first) */
+footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+footer nav[aria-label="Footer"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+footer nav[aria-label="Footer"] a:link,
+footer nav[aria-label="Footer"] a:visited {
+  color: var(--color-text);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Wide screens: one query, after all base rules */
+@media (min-width: 768px) {
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .site-nav {
+    margin-left: auto;
+  }
+
+  .hero-inner {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .faq {
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+
+  footer.container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+}
