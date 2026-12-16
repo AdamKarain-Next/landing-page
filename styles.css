@@ -33,8 +33,7 @@ body {
   width: 100%;
   max-width: 70rem;
   margin: 0 auto;
-  padding-left: var(--space-md);
-  padding-right: var(--space-md);
+  padding-inline: var(--space-md);
 }
 
 /* Vertical spacing for sections */
@@ -124,10 +123,9 @@ body {
   padding: var(--space-md);
 }
 
-/* Hide the default triangle; the ::after +/− below replaces it */
+/* Hide the default triangle; the ::before +/− below replaces it */
 .faq summary {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: var(--space-md);
   cursor: pointer;
@@ -139,11 +137,13 @@ body {
   display: none;
 }
 
-.faq summary::after {
+.faq summary::before {
+  content: "+";
   content: "+" / "";
 }
 
-.faq details[open] summary::after {
+.faq details[open] summary::before {
+  content: "−";
   content: "−" / "";
 }
 
@@ -177,6 +177,19 @@ footer p {
   margin: 0;
 }
 
+/* Hidden until focused, so keyboard users can skip the header */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
 /* Wide screens: one query, after all base rules */
 @media (min-width: 768px) {
   .header-inner {
@@ -198,15 +211,13 @@ footer p {
   }
 
   .faq {
-    padding-left: var(--space-lg);
-    padding-right: var(--space-lg);
+    padding-inline: var(--space-lg);
   }
 
   footer.container {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding-left: var(--space-lg);
-    padding-right: var(--space-lg);
+    padding-inline: var(--space-lg);
   }
 }
